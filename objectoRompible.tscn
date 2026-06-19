@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dkiet1txh8ojl"]
+
+[ext_resource type="Script" uid="uid://rf4wipvk5p6c" path="res://objecto_base.gd" id="1_0slds"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6mphj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ky33w"]
+
+[node name="ObejetoRompible" type="StaticBody3D" unique_id=1017824392]
+script = ExtResource("1_0slds")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=857443777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1965065, 0)
+shape = SubResource("BoxShape3D_6mphj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1116298559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1965065, 0)
+mesh = SubResource("BoxMesh_ky33w")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://biisgurdv411c"]
+
+[ext_resource type="PackedScene" uid="uid://bdh8v2ena5r1w" path="res://materials/objects/blockout_greybox_shooter_level_design_game_map.glb" id="1_5kve5"]
+
+[node name="Sketchfab_Scene" unique_id=161337973 instance=ExtResource("1_5kve5")]
+
+[node name="Human 2_Rex_Rough_0" parent="Sketchfab_model/e1f351da0ff440699ec086893625a2f3_fbx/RootNode/Low Poly Human 2/Human 2" parent_id_path=PackedInt32Array(1422335713) index="0" unique_id=1739915805]
+transform = Transform3D(1, 2.842171e-14, 0, -2.842171e-14, 1, 0, 0, 0, 1, 1620.0026, -0.00038146973, 0)
+
+[node name="Human 2_Rex_Skin_0" parent="Sketchfab_model/e1f351da0ff440699ec086893625a2f3_fbx/RootNode/Low Poly Human 2/Human 2" parent_id_path=PackedInt32Array(1422335713) index="1" unique_id=1748845629]
+transform = Transform3D(1, 2.842171e-14, 0, -2.842171e-14, 1, 0, 0, 0, 1, 1620.0026, -0.00038146973, 0)
+
+[node name="Human 2_Rex_Eyes_0" parent="Sketchfab_model/e1f351da0ff440699ec086893625a2f3_fbx/RootNode/Low Poly Human 2/Human 2" parent_id_path=PackedInt32Array(1422335713) index="2" unique_id=867924983]
+transform = Transform3D(1, 2.842171e-14, 0, -2.842171e-14, 1, 0, 0, 0, 1, 1620.0026, -0.00038146973, 0)
+
+[node name="Plane_006_Grid Grey_0" parent="Sketchfab_model/e1f351da0ff440699ec086893625a2f3_fbx/RootNode/Plane_006" parent_id_path=PackedInt32Array(1207121907) index="0" unique_id=1899841178]
+transform = Transform3D(1, 0, 0, 0, 1, 1.4210855e-14, 0, -1.4210855e-14, 1, 118.714935, 0, 0)
+
+[node name="Plane_006_Grid_0" parent="Sketchfab_model/e1f351da0ff440699ec086893625a2f3_fbx/RootNode/Plane_006" parent_id_path=PackedInt32Array(1207121907) index="1" unique_id=419860779]
+transform = Transform3D(1, 0, 0, 0, 1, 1.4210855e-14, 0, -1.4210855e-14, 1, 118.714935, 0, 0)

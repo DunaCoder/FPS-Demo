@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://baadx33ir1ou3"]
+
+[ext_resource type="PackedScene" uid="uid://b16hu3kktnlmb" path="res://player.tscn" id="1_dqjew"]
+[ext_resource type="Shader" uid="uid://dfx141mfe8iaf" path="res://materials/texture/suelo.tres" id="1_ekjg5"]
+[ext_resource type="PackedScene" uid="uid://bpbnyw10shrxh" path="res://materials/objects/escaleras.glb" id="3_rype7"]
+[ext_resource type="PackedScene" uid="uid://dkiet1txh8ojl" path="res://objectoRompible.tscn" id="4_wmlxa"]
+[ext_resource type="PackedScene" uid="uid://dikbrt3awts72" path="res://target_spawner.tscn" id="5_hjuvm"]
+[ext_resource type="PackedScene" uid="uid://bld5ghtc6re8o" path="res://Enemigo.tscn" id="6_3213g"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dqjew"]
+
+[sub_resource type="Sky" id="Sky_ekjg5"]
+sky_material = SubResource("ProceduralSkyMaterial_dqjew")
+
+[sub_resource type="Environment" id="Environment_rype7"]
+background_mode = 2
+sky = SubResource("Sky_ekjg5")
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_3mnat"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rype7"]
+render_priority = 0
+shader = ExtResource("1_ekjg5")
+shader_parameter/color_suelo = Color(0.15, 0.15, 0.15, 1)
+shader_parameter/color_linea = Color(0, 0.6, 1, 1)
+shader_parameter/tamano_cuadro = 1.0
+shader_parameter/grosor_linea = 0.02
+
+[sub_resource type="BoxMesh" id="BoxMesh_dqjew"]
+material = SubResource("ShaderMaterial_rype7")
+size = Vector3(100, 1, 100)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qhayn"]
+render_priority = 0
+shader = ExtResource("1_ekjg5")
+shader_parameter/color_suelo = Color(0.15, 0.15, 0.15, 1)
+shader_parameter/color_linea = Color(0, 0.6, 1, 1)
+shader_parameter/tamano_cuadro = 1.0
+shader_parameter/grosor_linea = 0.02
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rype7"]
+points = PackedVector3Array(11.699765, 8.199999, 0.8999609, 11.8, 8.099137, 0.8999609, 11.699765, 8.199999, -0.9001566, 9.899295, 8.199999, 0.8999609, 11.699765, 8.099137, 1, 11.8, 8.099137, -0.9001566, 11.8, 6.299843, 0.8999609, 11.699765, 8.099137, -1, 9.899295, 8.199999, -0.9001566, 8.098825, 6.8996077, 1, 9.899295, 8.099137, 1, 0.89945185, 2.1996472, 0.8999609, 0.89945185, 2.0996864, 1, 11.699765, 6.299843, 1, 11.8, 6.299843, -0.9001566, 11.699765, 6.199882, 0.8999609, 11.699765, 6.299843, -1, 9.899295, 8.099137, -1, 8.098825, 6.8996077, -1, 0.89945185, 2.0996864, -1, 0.89945185, 2.1996472, -0.9001566, -0.901018, 0.9992167, 0.8999609, -0.901018, 0.8992559, 1, 9.899295, 5.099412, 1, 11.699765, 6.199882, -0.9001566, 9.899295, 4.999451, 0.8999609, 9.899295, 5.099412, -1, -0.901018, 0.8992559, -1, -0.901018, 0.9992167, -0.9001566, -1, 0.8992559, 0.8999609, -0.901018, -0.9009397, 1, 0.89945185, -0.9009397, 1, 9.899295, 4.999451, -0.9001566, 6.299608, 2.5994906, 0.8999609, 0.89945185, -0.9009397, -1, -0.901018, -0.9009397, -1, -1, 0.8992559, -0.9001566, -1, -0.9009397, 0.8999609, -0.901018, -1, 0.8999609, 0.89945185, -1, 0.8999609, 6.299608, 2.5994906, -0.9001566, 0.89945185, -1, -0.9001566, -0.901018, -1, -0.9001566, -1, -0.9009397, -0.9001566)
+
+[node name="Nivel0" type="Node3D" unique_id=1824625642]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=911350942]
+environment = SubResource("Environment_rype7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1469661131]
+transform = Transform3D(0.22100136, -0.7323657, 0.6440488, -0.04313844, 0.6523907, 0.75665414, -0.974319, -0.19500487, 0.112586126, 3.2259598, 7.9004927, 0)
+shadow_enabled = true
+
+[node name="suelo_fisico" type="StaticBody3D" parent="." unique_id=494744233]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="suelo_fisico" unique_id=468129362]
+shape = SubResource("WorldBoundaryShape3D_3mnat")
+
+[node name="Suelo_Visual" type="MeshInstance3D" parent="." unique_id=1156746005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38968658, 0)
+mesh = SubResource("BoxMesh_dqjew")
+
+[node name="player" parent="." unique_id=1639254239 instance=ExtResource("1_dqjew")]
+transform = Transform3D(-0.9958812, 0, -0.090667404, 0, 1, 0, 0.090667404, 0, -0.9958812, 0, 1.0177779, 0)
+floor_max_angle = 1.0471976
+
+[node name="Pared_Tiro" type="CSGBox3D" parent="." unique_id=409680945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2084408, 7.671533)
+use_collision = true
+size = Vector3(12, 4, 1)
+material = SubResource("ShaderMaterial_qhayn")
+
+[node name="escaleras" parent="." unique_id=46368401 instance=ExtResource("3_rype7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55637, 1.0610774, -2.8280678)
+
+[node name="Cube" parent="escaleras" index="0" unique_id=446031460]
+transform = Transform3D(1, 0, 0, 0, 0.32838205, 0, 0, 0, 1.8599544, 0, -0.3600092, -9.006153)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="escaleras/Cube" index="0" unique_id=1267194949]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000004, 0, -2.4744618, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="escaleras/Cube/StaticBody3D" unique_id=40711048]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000004, 0, -0.8066156, 0)
+shape = SubResource("ConvexPolygonShape3D_rype7")
+
+[node name="TargetSpawner" parent="." unique_id=1007109737 instance=ExtResource("5_hjuvm")]
+transform = Transform3D(0.16046688, 0, -0.98704123, 0, 1, 0, 0.98704123, 0, 0.16046688, -9.930645, 2.957117, 2.6881099)
+escena_objetivo = ExtResource("4_wmlxa")
+tiempo_respawn = 1.0
+
+[node name="TargetSpawner6" parent="." unique_id=1727883331 instance=ExtResource("5_hjuvm")]
+transform = Transform3D(0.16046688, 0, -0.98704123, 0, 1, 0, 0.98704123, 0, 0.16046688, -9.930645, 2.1519523, -1.2939699)
+escena_objetivo = ExtResource("4_wmlxa")
+tiempo_respawn = 1.0
+
+[node name="TargetSpawner5" parent="." unique_id=1464661193 instance=ExtResource("5_hjuvm")]
+transform = Transform3D(0.16046688, 0, -0.98704123, 0, 1, 0, 0.98704123, 0, 0.16046688, -9.930645, 2.957117, 0.5507755)
+escena_objetivo = ExtResource("4_wmlxa")
+tiempo_respawn = 1.0
+
+[node name="TargetSpawner4" parent="." unique_id=1576256315 instance=ExtResource("5_hjuvm")]
+transform = Transform3D(0.16046688, 0, -0.98704123, 0, 1, 0, 0.98704123, 0, 0.16046688, -10.183347, 2.0388808, 1.1337309)
+escena_objetivo = ExtResource("4_wmlxa")
+tiempo_respawn = 1.0
+
+[node name="TargetSpawner3" parent="." unique_id=1613230003 instance=ExtResource("5_hjuvm")]
+transform = Transform3D(0.16046688, 0, -0.98704123, 0, 1, 0, 0.98704123, 0, 0.16046688, -9.676112, 3.0805788, 4.253761)
+escena_objetivo = ExtResource("4_wmlxa")
+tiempo_respawn = 1.0
+
+[node name="TargetSpawner2" parent="." unique_id=1524792007 instance=ExtResource("5_hjuvm")]
+transform = Transform3D(0.16046688, 0, -0.98704123, 0, 1, 0, 0.98704123, 0, 0.16046688, -9.795475, 2.154831, 3.5195513)
+escena_objetivo = ExtResource("4_wmlxa")
+tiempo_respawn = 1.0
+
+[node name="Enemigo" parent="." unique_id=590669714 instance=ExtResource("6_3213g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.21377, 1.1159589, -10.367809)
+
+[editable path="escaleras"]

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dikbrt3awts72"]
+
+[ext_resource type="Script" uid="uid://sjdgqxovpet8" path="res://target_spawner.gd" id="1_yl360"]
+
+[node name="TargetSpawner" type="Marker3D" unique_id=1007109737]
+script = ExtResource("1_yl360")
+
+[node name="Timer" type="Timer" parent="." unique_id=1838213114]
+one_shot = true

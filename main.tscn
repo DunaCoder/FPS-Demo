@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://j0ip2ke1rtn7"]
+
+[ext_resource type="PackedScene" uid="uid://baadx33ir1ou3" path="res://nivel0.tscn" id="1_ig7tw"]
+
+[node name="main" type="Node3D" unique_id=1721748450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23651755, 0)
+
+[node name="Nivel0" parent="." unique_id=1824625642 instance=ExtResource("1_ig7tw")]
